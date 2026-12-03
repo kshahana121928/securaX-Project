@@ -7,7 +7,6 @@ export const connectDB = async (): Promise<void> => {
     console.log(`[SecuraX DB] Attempting connection to MongoDB: ${uri}`);
     mongoose.set('strictQuery', false);
 
-    // Try connecting with a short 3-second server selection timeout
     await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 3000,
     });

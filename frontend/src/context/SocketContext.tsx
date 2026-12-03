@@ -19,7 +19,11 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   useEffect(() => {
     // In dev mode with Vite proxy, connecting to '/' uses the proxy rule
-    const newSocket = io('/', {
+    const socketUrl = (
+      import.meta.env.VITE_SOCKET_URL || 'https://securax-backend-2ode.onrender.com'
+    ).replace(/\/+$/, '');
+
+    const newSocket = io(socketUrl, {
       transports: ['websocket', 'polling'],
       autoConnect: true,
       withCredentials: true,
